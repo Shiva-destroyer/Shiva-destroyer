@@ -51,7 +51,7 @@ In Shaiva thought, the Nataraja's dance holds five acts. Three of them are **Sri
 | Act | Step | What | Who |
 |---|---|---|---|
 | Srishti | Plan | Scope, threat model, architecture | Me |
-| Srishti | Build | Code, tests, configs | AI (Claude Code) |
+| Srishti | Build | Code, tests, configs | AI |
 | Samhara | Test | Run it, attack it, use every screen by hand | Me |
 | Samhara | Repeat | Until every result holds | Me |
 | Sthiti | Ship | With the limits written down | Me |
