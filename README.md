@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp">
-  <img src="assets/banner-light.webp" width="100%" alt="Sai Srujan Murthy. AI red teaming, detection engineering, application security. Srishti, Sthiti, Samhara: creation, preservation, dissolution. Beside it, a slowly turning 3D scan of an 11th-century Chola bronze Nataraja.">
+  <img src="assets/banner-light.webp" width="100%" alt="Sai Srujan Murthy. AI red teaming, detection engineering, application security. 01 Srishti, creation: build software made with AI. 02 Sthiti, preservation: protect with detection and hardening. 03 Samhara, dissolution: test with AI red teaming. Beside it, a 3D scan of an 11th-century Chola bronze Nataraja turns, then pauses facing front while callouts mark the drum (creation), the abhaya hand (preservation) and the fire (dissolution).">
 </picture>
 
 I build software with AI, protect it with detection and hardening, and test it the way an attacker would. The numbers below come from real runs, including the ones that missed their goal.
@@ -65,4 +65,4 @@ My tools are built to run fully offline on a CPU-only laptop with local models t
 
 [saisrujanmurthy@gmail.com](mailto:saisrujanmurthy@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sai-srujan-murthy-bb6801322/)
 
-<sub>Banner: <i>Nataraja, Shiva as the Lord of Dance</i>, South India, Chola period, 11th century. <a href="https://www.clevelandart.org/art/1930.331">Cleveland Museum of Art, 1930.331</a>. The museum released its 3D scan under CC0. The scanned shape is unchanged; the colour and finish were changed to show fresh bronze. <a href="https://sketchfab.com/3d-models/1930331-nataraja-shiva-as-the-lord-of-dance-6862a3c673d4434a8dc39ced2a5b5720">View the original scan</a>.</sub>
+<sub>Banner: <i>Nataraja, Shiva as the Lord of Dance</i>, South India, Chola period, 11th century. <a href="https://www.clevelandart.org/art/1930.331">Cleveland Museum of Art, 1930.331</a>. The museum released its 3D scan under CC0. The scanned shape is unchanged; the colour and finish were changed to show fresh bronze. The reading of the drum, the abhaya hand and the fire follows <a href="https://metmuseum.org/art/collection/search/39328">The Met</a> and <a href="https://smarthistory.org/shiva-as-lord-of-the-dance-nataraja">Smarthistory</a>. <a href="https://sketchfab.com/3d-models/1930331-nataraja-shiva-as-the-lord-of-dance-6862a3c673d4434a8dc39ced2a5b5720">View the original scan</a>.</sub>
