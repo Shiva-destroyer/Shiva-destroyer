@@ -1,50 +1,68 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" width="100%" alt="Sai Srujan Murthy: AI red teaming, detection engineering and AppSec. Offline security tools with local LLMs.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp">
+  <img src="assets/banner-light.webp" width="100%" alt="Sai Srujan Murthy. AI red teaming, detection engineering, application security. Srishti, Sthiti, Samhara: creation, preservation, dissolution. Beside it, a slowly turning 3D scan of an 11th-century Chola bronze Nataraja.">
 </picture>
 
-I build security tools that attack, detect and defend, mostly offline on a CPU-only laptop with local LLMs. I use AI to write faster. I use tests, real attack runs and honest numbers to decide what is true.
+I build software with AI, protect it with detection and hardening, and test it the way an attacker would. The numbers below come from real runs, including the ones that missed their goal.
 
-### Selected work
+## Build
 
-| Project | What it does | What I measured |
+**Production work for a financial services firm.** I built and hosted its full digital setup in about six weeks:
+
+- 29-page website on Cloudflare, with lead forms protected against spam, unsafe uploads and forged requests
+- Desktop GST invoicing app for Windows, macOS and Linux, with a password lock, automatic backups and 206 tests
+- Company email, brand kit, print files, and hand-over guides written for both staff and AI coding agents
+
+**[Hamsa](https://github.com/Shiva-destroyer/Hamsa)**: WhatsApp bot that checks a medicine batch against 529 CDSCO drug alerts and cites the source. Reads strips by OCR and barcode, verifies webhooks with HMAC, and uses row-level security. 512 tests. Built by a team of three in 36 hours; finalist at DSU DevHack 3.0.
+
+**[NeuralWatch](https://github.com/Shiva-destroyer/NeuralWatch)**: threat intelligence pipeline. It pulls indicators from 11 public feeds, enriches them, analyses them with a local LLM, maps them to MITRE ATT&CK and exports them as STIX 2.1.
+
+## Protect
+
+**[Trinetra](https://github.com/Shiva-destroyer/Trinetra)**: describe a threat in plain English and get a Sigma rule, validated, mapped to MITRE ATT&CK and deployed to a Wazuh SIEM. 20 rules deployed, 2 confirmed firing under Atomic Red Team. Rules that passed validation but never fired were deleted.
+
+**Production hardening** for that firm's website and email: strict Content Security Policy, HSTS, DNSSEC, and SPF, DKIM and DMARC, rated A+ by securityheaders.com at launch.
+
+## Test and break
+
+**[Manthan](https://github.com/Shiva-destroyer/Manthan)**: offline AI red-teaming lab. Attacker models run prompt injection, jailbreaks (Crescendo, TAP), RAG poisoning and agent / MCP tool attacks against guarded targets. Two judges and a secret marker score each attempt. Findings map to the OWASP LLM Top 10 and MITRE ATLAS.
+
+- 20 of 60 attacks made the target leak a fake secret (Wilson 95% interval 23–46%). A guard model then stopped 18 of those 20 (70–97%).
+- The judge was tested on 48 labelled replies. It caught 5 of 5 real wins but raised 8 false alarms in 43 (19%), above its 15% goal. The project README reports this as a known limit.
+- 166 tests pass in CI, with ruff, mypy and a smoke run of every module.
+
+## How I work
+
+| Step | What | Who |
 |---|---|---|
-| **[Manthan](https://github.com/Shiva-destroyer/Manthan)** | AI red-teaming lab: prompt injection and jailbreaks (Crescendo, TAP), RAG poisoning, and AI agent / MCP tool attacks against local models. Findings mapped to OWASP LLM Top 10 and MITRE ATLAS. | 20 of 60 attacks leaked a fake secret (range 23–46%). A guard model blocked 18 of those 20 (range 70–97%). The judge was tested on 48 labelled replies: it caught 5 of 5 real wins but raised 8 false alarms in 43 (19%), above its 15% goal. 166 tests pass in CI. |
-| **[Trinetra](https://github.com/Shiva-destroyer/Trinetra)** | Plain-English threat description to Sigma rule, validated, retried on failure, deployed to a Wazuh SIEM and mapped to MITRE ATT&CK. | 20 rules deployed, 2 confirmed firing under Atomic Red Team. Rules that passed validation but never fired were deleted. |
-| **[Hamsa](https://github.com/Shiva-destroyer/Hamsa)** | WhatsApp bot that checks a medicine batch against 529 CDSCO drug alerts and cites the source. HMAC-verified webhooks, row-level security in PostgreSQL. | 512 tests passing. Built by a team of three in 36 hours; finalist at DSU DevHack 3.0. |
-| **[NeuralWatch](https://github.com/Shiva-destroyer/NeuralWatch)** | Threat intelligence pipeline: collects IOCs from 11 public feeds, enriches them (AbuseIPDB, VirusTotal), analyses them with a local LLM and exports STIX 2.1. | 11 live feeds; LLM analysis runs locally and returns structured output mapped to MITRE ATT&CK. |
+| Plan | Scope, threat model, architecture | Me |
+| Build | Code, tests, configs | AI (Claude Code) |
+| Test | Run it, attack it, use every screen by hand | Me |
+| Repeat | Until every result holds | Me |
+| Ship | With the limits written down | Me |
 
-### How I work with AI
+I don't take AI's word for security-sensitive code, for numbers, or for claims. Those I check myself.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/workflow-dark.svg">
-  <img src="assets/workflow-light.svg" width="100%" alt="Five steps: I scope the threat, AI drafts code and tests, I check the output and rerun the tests, tests and live runs measure the result, then I ship with stated limits or cut it.">
-</picture>
+My tools are built to run fully offline on a CPU-only laptop with local models through Ollama: security data stays private, I control every part, and it costs nothing to run. Cloud models are optional where a project supports them.
 
-| I hand to AI | I keep for myself |
+## Toolbox
+
+<img src="assets/stack.svg" height="40" alt="Python, FastAPI, PostgreSQL, SQLite, Redis, React, TypeScript, Docker, Nginx, Cloudflare, Linux, Bash, Git, GitHub Actions">
+
+| Area | Tools and methods |
 |---|---|
-| First drafts of code, tests and configs | Threat model, scope and what counts as a win |
-| Attack prompt variants and test data | What data may leave the machine; test labs use fake secrets only |
-| Boilerplate, refactors and docs that tests can check | Whether a result is real: rules must fire under Atomic Red Team, and the judge is tested on labelled replies |
-| | Which claims go public, and with what limits |
+| AI red teaming | garak, mcp-scan, ProtectAI DeBERTa v3 prompt-injection guard, LLM-as-judge calibration (Cohen's kappa, Wilson intervals), OWASP LLM Top 10, MITRE ATLAS |
+| LLM and agent stack | Ollama (Qwen 2.5, Llama 3.2, Phi-4-mini), LangGraph, LlamaIndex, ChromaDB, FastMCP, sentence-transformers |
+| Detection and threat intel | Wazuh, Sigma (pySigma), Atomic Red Team, MITRE ATT&CK, STIX 2.1, AbuseIPDB, VirusTotal |
+| Web and app security | OWASP Top 10, CSP, HSTS, Cloudflare Turnstile, HMAC webhooks, JWT, row-level security, SPF, DKIM, DMARC, DNSSEC |
+| Backend | Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, Supabase, SQLite, Redis, Celery |
+| Frontend | React, TypeScript, Vite, Tailwind CSS |
+| Delivery | Docker Compose, Nginx, Cloudflare Workers, GitHub Actions, Linux, Bash |
+| Quality | pytest, ruff, mypy |
+| Networking | TCP/IP, DNS, HTTP and TLS, Nmap, Wireshark |
 
-Model inference runs locally through Ollama wherever the data is sensitive.
+## Contact
 
-### Rules I hold to
+[saisrujanmurthy@gmail.com](mailto:saisrujanmurthy@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sai-srujan-murthy-bb6801322/)
 
-- **Validation is not detection.** A rule counts when it fires on a real attack, not when it parses.
-- **Every rate ships with its sample size,** and a range where the sample is small.
-- **Attack only what I own.** Local models, my own test apps, fake secrets.
-- **Cut what does not hold.** If a measurement says it does not work, I say so or delete it.
-
-### Toolbox
-
-<img src="assets/stack.svg" height="40" alt="Python, FastAPI, Docker, PostgreSQL, SQLite, Linux, Bash, Git, GitHub Actions">
-
-- **Security:** OWASP Top 10 and LLM Top 10, MITRE ATT&CK and ATLAS, Sigma, Wazuh, Atomic Red Team, STIX 2.1, Nmap, Wireshark, CSP and HSTS, SPF, DKIM and DMARC
-- **AI:** Ollama, local models (Qwen, Llama, Phi), RAG, LangGraph agents, LLM-as-judge with calibration
-- **Engineering:** Python, FastAPI, PostgreSQL, SQLite, Docker, Linux, Bash, Git, GitHub Actions, pytest
-
-### Contact
-
-[LinkedIn](https://www.linkedin.com/in/sai-srujan-murthy-bb6801322/) · saisrujanmurthy@gmail.com
+<sub>Banner: <i>Nataraja, Shiva as the Lord of Dance</i>, South India, Chola period, 11th century. <a href="https://www.clevelandart.org/art/1930.331">Cleveland Museum of Art, 1930.331</a>. The museum released its 3D scan under CC0. The scanned shape is unchanged; the colour and finish were changed to show fresh bronze. <a href="https://sketchfab.com/3d-models/1930331-nataraja-shiva-as-the-lord-of-dance-6862a3c673d4434a8dc39ced2a5b5720">View the original scan</a>.</sub>
